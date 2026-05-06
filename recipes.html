@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Retete & Categorii - Pasta Paradise</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="recipes">
+    <header class="topbar">
+      <a class="brand" href="index.html">Pasta Paradise</a>
+      <nav class="menu">
+        <a href="index.html">Acasa</a>
+        <a class="active" href="recipes.html">Retete & Categorii</a>
+        <a href="tehnici.html">Tehnici de Gatire</a>
+        <a href="ghid-paste.html">Ghid de Paste</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h2>Retete & Categorii</h2>
+      <div class="toolbar">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Cauta dupa cuvinte cheie (ex: pui)"
+          aria-label="Cauta retete"
+        />
+        <button id="random-btn" class="btn" type="button">Reteta random</button>
+      </div>
+
+      <div id="category-chips" class="chip-group"></div>
+      <div id="recipes-grid" class="grid" style="margin-top: 16px"></div>
+    </main>
+
+    <footer class="footer">Filtrare dinamica in JavaScript</footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
