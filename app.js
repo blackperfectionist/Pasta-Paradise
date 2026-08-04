@@ -1,21 +1,19 @@
 const FAVORITES_KEY = "pasta_paradise_favorites";
 const RATINGS_KEY = "pasta_paradise_ratings";
 
+const SERVINGS_OPTIONS = [2, 4];
+
 const state = {
   category: "Toate",
   query: ""
 };
 
 function getFavorites() {
-  try {
-    return JSON.parse(localStorage.getItem(FAVORITES_KEY)) || [];
-  } catch {
-    return [];
-  }
+  return readStorage(FAVORITES_KEY, []);
 }
 
 function saveFavorites(ids) {
-  localStorage.setItem(FAVORITES_KEY, JSON.stringify(ids));
+  writeStorage(FAVORITES_KEY, ids);
 }
 
 function toggleFavorite(recipeId) {
@@ -27,17 +25,13 @@ function toggleFavorite(recipeId) {
 }
 
 function getRatings() {
-  try {
-    return JSON.parse(localStorage.getItem(RATINGS_KEY)) || {};
-  } catch {
-    return {};
-  }
+  return readStorage(RATINGS_KEY, {});
 }
 
 function saveRating(recipeId, value) {
   const ratings = getRatings();
   ratings[recipeId] = value;
-  localStorage.setItem(RATINGS_KEY, JSON.stringify(ratings));
+  writeStorage(RATINGS_KEY, ratings);
 }
 
 function starsMarkup(recipeId) {
@@ -59,11 +53,9 @@ function buildCard(recipe) {
         <h3>${recipe.name}</h3>
         <div class="meta">${recipe.category} • ${recipe.prepTime} • ${recipe.difficulty}</div>
         <p>${recipe.description}</p>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a class="btn" href="recipe.html?id=${recipe.id}">Vezi reteta</a>
-          <button class="fav-btn ${saved ? "saved" : ""}" data-fav="${recipe.id}" type="button">
-            ${saved ? "In favorite" : "Adauga la favorite"}
-          </button>
+        <div class="actions">
+          <a class="btn" href="${recipeUrl(recipe.id)}">Vezi reteta</a>
+          ${favoriteButtonMarkup(recipe.id, saved)}
         </div>
       </div>
     </article>
@@ -107,10 +99,7 @@ function renderCategoryChips() {
   const wrap = document.getElementById("category-chips");
   if (!wrap) return;
   wrap.innerHTML = categoriesFromData()
-    .map(
-      (cat) =>
-        `<button class="chip ${state.category === cat ? "active" : ""}" data-category="${cat}" type="button">${cat}</button>`
-    )
+    .map((cat) => chipMarkup(cat, { active: state.category === cat }))
     .join("");
 }
 
@@ -156,7 +145,7 @@ function wireGlobalClicks() {
 
 function randomRecipe() {
   const randomIndex = Math.floor(Math.random() * recipes.length);
-  window.location.href = `recipe.html?id=${recipes[randomIndex].id}`;
+  window.location.href = recipeUrl(recipes[randomIndex].id);
 }
 
 function portionIngredients(ingredients, target, base) {
@@ -190,19 +179,22 @@ function renderRecipeDetails() {
         <h2>${recipe.name}</h2>
         <p>${recipe.description}</p>
         <p><strong>Timp:</strong> ${recipe.prepTime} | <strong>Dificultate:</strong> ${recipe.difficulty} | <strong>Calorii:</strong> ${recipe.calories}</p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="fav-btn ${favSaved ? "saved" : ""}" data-fav="${recipe.id}" type="button">
-            ${favSaved ? "In favorite" : "Adauga la favorite"}
-          </button>
+        <div class="actions">
+          ${favoriteButtonMarkup(recipe.id, favSaved)}
           <a class="btn" href="recipes.html">Inapoi la retete</a>
         </div>
       </section>
       <section class="panel">
         <h3>Ingrediente</h3>
         <p>Calculator de portii:</p>
-        <div style="display:flex; gap:8px; margin-bottom:10px;">
-          <a class="chip ${selectedServings === 2 ? "active" : ""}" href="recipe.html?id=${recipe.id}&servings=2">2 persoane</a>
-          <a class="chip ${selectedServings === 4 ? "active" : ""}" href="recipe.html?id=${recipe.id}&servings=4">4 persoane</a>
+        <div class="actions servings-switch">
+          ${SERVINGS_OPTIONS.map((servings) =>
+            chipMarkup(`${servings} persoane`, {
+              tag: "a",
+              active: selectedServings === servings,
+              href: recipeUrl(recipe.id, servings)
+            })
+          ).join("")}
         </div>
         <ul class="info-list">${ingredientsHTML}</ul>
         <h3>Pasi de executie</h3>

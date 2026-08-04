@@ -6,17 +6,8 @@
     <title>Retete & Categorii - Pasta Paradise</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body data-page="recipes">
-    <header class="topbar">
-      <a class="brand" href="index.html">Pasta Paradise</a>
-      <nav class="menu">
-        <a href="index.html">Acasa</a>
-        <a class="active" href="recipes.html">Retete & Categorii</a>
-        <a href="tehnici.html">Tehnici de Gatire</a>
-        <a href="ghid-paste.html">Ghid de Paste</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </header>
+  <body data-page="recipes" data-footer="Filtrare dinamica in JavaScript">
+    <header class="topbar"></header>
 
     <main class="container">
       <h2>Retete & Categorii</h2>
@@ -34,8 +25,10 @@
       <div id="recipes-grid" class="grid" style="margin-top: 16px"></div>
     </main>
 
-    <footer class="footer">Filtrare dinamica in JavaScript</footer>
+    <footer class="footer"></footer>
 
+    <script src="utils.js"></script>
+    <script src="layout.js"></script>
     <script src="data.js"></script>
     <script src="app.js"></script>
   </body>
