@@ -243,4 +243,32 @@ function init() {
   if (page === "recipe") initRecipePage();
 }
 
-init();
+if (typeof module === "undefined") {
+  init();
+} else {
+  module.exports = {
+    FAVORITES_KEY,
+    RATINGS_KEY,
+    state,
+    getFavorites,
+    saveFavorites,
+    toggleFavorite,
+    getRatings,
+    saveRating,
+    starsMarkup,
+    buildCard,
+    renderTop,
+    categoriesFromData,
+    filterRecipes,
+    renderCategoryChips,
+    renderRecipes,
+    wireGlobalClicks,
+    randomRecipe,
+    portionIngredients,
+    renderRecipeDetails,
+    initHome,
+    initRecipesPage,
+    initRecipePage,
+    init
+  };
+}
