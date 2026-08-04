@@ -9,6 +9,8 @@ Modern website project built in HTML, CSS and JavaScript.
 - `recipe.html` - Recipe details, servings calculator, rating and favorites.
 - `styles.css` - Full styling.
 - `app.js` - Interactive logic.
+- `layout.js` - Shared header/footer rendering for every page.
+- `utils.js` - Shared helpers (localStorage, URLs, reusable markup).
 - `data.js` - Local recipe data source.
 
 ## Features
