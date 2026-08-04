@@ -9,13 +9,20 @@ const state = {
 function getFavorites() {
   try {
     return JSON.parse(localStorage.getItem(FAVORITES_KEY)) || [];
-  } catch {
+  } catch (error) {
+    console.warn("Nu am putut citi favoritele din localStorage:", error);
     return [];
   }
 }
 
 function saveFavorites(ids) {
-  localStorage.setItem(FAVORITES_KEY, JSON.stringify(ids));
+  try {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(ids));
+    return true;
+  } catch (error) {
+    console.error("Nu am putut salva favoritele in localStorage:", error);
+    return false;
+  }
 }
 
 function toggleFavorite(recipeId) {
@@ -23,13 +30,14 @@ function toggleFavorite(recipeId) {
   const updated = favorites.includes(recipeId)
     ? favorites.filter((id) => id !== recipeId)
     : [...favorites, recipeId];
-  saveFavorites(updated);
+  return saveFavorites(updated);
 }
 
 function getRatings() {
   try {
     return JSON.parse(localStorage.getItem(RATINGS_KEY)) || {};
-  } catch {
+  } catch (error) {
+    console.warn("Nu am putut citi rating-urile din localStorage:", error);
     return {};
   }
 }
@@ -37,7 +45,13 @@ function getRatings() {
 function saveRating(recipeId, value) {
   const ratings = getRatings();
   ratings[recipeId] = value;
-  localStorage.setItem(RATINGS_KEY, JSON.stringify(ratings));
+  try {
+    localStorage.setItem(RATINGS_KEY, JSON.stringify(ratings));
+    return true;
+  } catch (error) {
+    console.error("Nu am putut salva rating-ul in localStorage:", error);
+    return false;
+  }
 }
 
 function starsMarkup(recipeId) {
@@ -132,6 +146,7 @@ function wireGlobalClicks() {
       toggleFavorite(id);
       renderTop();
       renderRecipes();
+      renderRecipeDetails();
       return;
     }
 
@@ -171,9 +186,26 @@ function renderRecipeDetails() {
   const host = document.getElementById("recipe-view");
   if (!host) return;
 
+  if (typeof recipes === "undefined" || !Array.isArray(recipes) || recipes.length === 0) {
+    console.error("Datele retetelor nu sunt disponibile.");
+    host.innerHTML =
+      '<article class="panel"><h2>Eroare la incarcare</h2><p>Nu am putut incarca retetele. Reincarca pagina si incearca din nou.</p></article>';
+    return;
+  }
+
   const params = new URLSearchParams(window.location.search);
-  const id = params.get("id") || recipes[0].id;
-  const recipe = recipes.find((r) => r.id === id) || recipes[0];
+  const requestedId = params.get("id");
+  const recipe = requestedId
+    ? recipes.find((r) => r.id === requestedId)
+    : recipes[0];
+
+  if (!recipe) {
+    console.warn(`Reteta ceruta nu a fost gasita: ${requestedId}`);
+    host.innerHTML =
+      '<article class="panel"><h2>Reteta negasita</h2><p>Reteta ceruta nu exista. <a href="recipes.html">Inapoi la retete</a></p></article>';
+    return;
+  }
+
   const favSaved = getFavorites().includes(recipe.id);
   const selectedServings = Number(params.get("servings")) || recipe.servingsBase;
 
