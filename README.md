@@ -19,6 +19,16 @@ Modern website project built in HTML, CSS and JavaScript.
 - Favorites saved in `localStorage`
 - Star rating system (1-5) saved in `localStorage`
 
+## Tests
+
+Unit tests run with [Vitest](https://vitest.dev/) in a `jsdom` environment.
+
+```bash
+npm install
+npm test          # run the suite
+npm run coverage  # run the suite with a coverage report
+```
+
 ## Publish on GitHub Pages
 
 1. Create a new repository on GitHub (for example: `pasta-paradise`).

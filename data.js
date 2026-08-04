@@ -156,3 +156,7 @@ const recipes = [
     ]
   }
 ];
+
+if (typeof module !== "undefined") {
+  module.exports = { recipes };
+}
